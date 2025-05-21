@@ -1,0 +1,39 @@
+﻿@inherits LayoutComponentBase
+
+<AuthorizeView>
+    <Authorized>
+        <div class="userName">
+            <input disabled class="userLabel" type="Text" value="@context.User?.Identity?.Name" />
+        </div>
+        <div class="userName">
+            <form method="post" action="@ApiAuthDefaults.LogOutPath" hidden>
+                <AntiForgeryTokenInput />
+                <button hidden type="submit" id="logoutbtn">abmelden</button>
+            </form>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <div class="userName">
+            <input disabled class="userLabel" type="Text" value="Nicht angemeldet" />
+        </div>
+        <div class="userName">
+            <a href="@ApiAuthDefaults.LogInPath">anmelden</a>
+        </div>
+    </NotAuthorized>
+</AuthorizeView>
+@if (ShowIntranetLink)
+{
+    <div class="userName">
+        @if (!string.IsNullOrWhiteSpace(IntranetIcon))
+        {
+            <img src="@IntranetIcon" class="intranet-favicon" />
+        }
+        <a class="link" href="@IntranetLink" target="_blank">@IntranetText</a>
+    </div>
+}
+@if (ShowManual)
+{
+    <div class="userName">
+        <a class="link" href="@ManualLink" target="_blank"><i class="oi oi-question-mark"></i> @ManualText</a>
+    </div>
+}

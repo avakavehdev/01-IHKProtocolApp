@@ -1,0 +1,91 @@
+﻿.wrapper {
+    display: inline-grid;
+    inline-size: fit-content;
+    grid-template-columns: 3.5rem 95vw;
+    grid-template-columns: 3.5rem 95svw;
+    margin-left: 1vw;
+    height: 100vh;
+    height: 100svh;
+    grid-template-rows: 5.8rem 4rem auto;
+}
+
+.header {
+    margin-top: 1rem;
+    grid-column: 1/-1;
+}
+
+.squareSmall {
+    background-color: #999999;
+    height: 55px;
+}
+
+.squareLarge {
+    background-color: #e5e5e5;
+    height: 55px;
+}
+
+.version {
+    font-size: 9px;
+    text-align: right;
+    margin-top: -1rem;
+    margin-bottom: 0.5rem;
+    padding-right: 20px;
+}
+
+.programTitle {
+    color: grey;
+    font-size: x-large;
+    margin-left: 1rem;
+    position: relative;
+    top: 25%;
+}
+
+.twinLink {
+    color: #990000;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.kvnoImage {
+    width: 140px;
+    height: 70px;
+}
+
+.sidebar {
+    background-color: #666666;
+    height: fit-content;
+    width: 30px;
+    margin-left: 12px;
+}
+
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    clear: both;
+}
+
+.timer,
+.userLabel {
+    background: linear-gradient(to bottom, white, #e5e5e5, white);
+    border: 1px solid #e5e5e5;
+    height: 15px;
+    padding: 2px;
+    text-align: center;
+    font-size: 90%;
+}
+
+.userName {
+    float: right !important;
+    margin-right: 1%;
+}
+
+div.appicon {
+    float: left;
+}
+
+
+img.appicon {
+    height: 30px;
+    margin-top: 14px;
+}

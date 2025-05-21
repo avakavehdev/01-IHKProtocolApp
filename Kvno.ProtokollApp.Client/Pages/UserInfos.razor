@@ -1,0 +1,65 @@
+﻿@page "/userinfos"
+
+<div class="card">
+    <h3>User</h3>
+
+    @if (LoggedUser == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else
+    {
+        <!-- How-To: User Roles in UI -->
+        <AuthorizeView Policy="@(PolicyDefaults.ReadAccess)" Context="inner">
+            <Authorized>
+                <p>Accesslevel is Read</p>
+            </Authorized>
+
+            <NotAuthorized>
+
+            </NotAuthorized>
+        </AuthorizeView>
+
+        <AuthorizeView Policy="@(PolicyDefaults.WriteAccess)" Context="inner">
+            <Authorized>
+                <p>Accesslevel is Write</p>
+            </Authorized>
+
+            <NotAuthorized>
+
+            </NotAuthorized>
+        </AuthorizeView>
+
+        <AuthorizeView Policy="@(PolicyDefaults.AdminAccess)" Context="inner">
+            <Authorized>
+                <p>Accesslevel is Admin</p>
+            </Authorized>
+
+            <NotAuthorized>
+
+            </NotAuthorized>
+        </AuthorizeView>
+
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@nameof(LoggedUser.FirstName)</th>
+                    <th>@nameof(LoggedUser.LastName)</th>
+                    <th>@nameof(LoggedUser.Email)</th>
+                    <th>@nameof(LoggedUser.UserName)</th>
+                    <th>@nameof(LoggedUser.UserRoles)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@LoggedUser.FirstName</td>
+                    <td>@LoggedUser.LastName</td>
+                    <td>@LoggedUser.Email</td>
+                    <td>@LoggedUser.UserName</td>
+                    <td>@Roles</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+</div>

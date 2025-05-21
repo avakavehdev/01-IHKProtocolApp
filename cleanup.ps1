@@ -1,0 +1,1 @@
+Get-ChildItem .\ -include bin,obj,packages,FakesAssemblies,.vs,node_modules -Recurse | foreach ($_) { remove-item $_.fullname -Force -Recurse }

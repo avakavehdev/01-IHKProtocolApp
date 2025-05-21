@@ -1,0 +1,403 @@
+﻿@page "/meeting/create"
+@using Kvno.ProtokollApp.Shared.Models
+@inject HttpClient _httpClient;
+@inject IDialogService DialogService
+@inject NavigationManager Navigation
+
+<EditForm Model="MeetingInstance" OnValidSubmit="@SaveMeeting">
+	<DataAnnotationsValidator />
+	<ValidationSummary />
+	<style>
+		/* Define a CSS class to add border to MudTimePicker */
+		.custom-mud-Button {
+			width: auto;
+			font-size: smaller;
+			height: 37px;
+		}
+
+		.custom-MeetingTaskDataGrid {
+			min-height: 250px;
+		}
+
+		.custom-mud-time-picker {
+			margin-top: -17px;
+			margin-right: 6px;
+			margin-left: 4px;
+		}
+	</style>
+	<div class="container-lg-12" style="margin:0">
+		<InputText @bind-Value="@Message"  style="color:red;" />
+		<!-- Topic -->
+		<div class="row-col-12">
+			<label style="margin-bottom:10px;" for="Topic">Topic:</label>
+			<InputText id="Topic" @bind-Value="@MeetingInstance.Topic" class="form-control" />
+		</div>
+		<!-- Date, StartTime , EndTime-->
+		<div style="margin-top:20px;" class="row">
+			<div class="col-lg" style="margin-bottom:10px;">
+				<!-- Date -->
+				<div class="form-group">
+					<label style="margin-bottom:10px;" for="Date">Date of Meeting:</label>
+					<InputDate id="Date" @bind-Value="@MeetingInstance.Date" class="form-control" />
+				</div>
+			</div>
+			<div class="col-lg" style="margin-bottom:10px;">
+				<!-- Start Time -->
+				<div class="form-group">
+					<label style="margin-bottom:28px;" for="Date">Start Time:</label>
+					<div style="margin-top:-18px;border: 1px solid #ced4da;border-radius: 4px;height: 38px;">
+						<MudTimePicker class="custom-mud-time-picker" @bind-Time="@MeetingInstance.StartTime" Editable="true" />
+					</div>
+				</div>
+			</div>
+			<div class="col-lg" style="margin-bottom:10px;">
+				<!-- End Time -->
+				<div class="form-group">
+					<label style="margin-bottom:28px;" for="Date">End Time:</label>
+					<div style="margin-top:-18px;border: 1px solid #ced4da;border-radius: 4px;height: 38px;">
+						<MudTimePicker class="custom-mud-time-picker" @bind-Time="@MeetingInstance.EndTime" Editable="true" />
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- MeetingLeader,ProtocolWriter,Location-->
+		<div style="margin-top:20px;" class="row">
+			<!-- Meeting Leader-->
+			<div class="col-lg" style="margin-bottom:10px;">
+				<div class="form-group">
+					<label style="margin-bottom:10px;" for="MeetingLeaderID">Meeting Leader:</label>
+					@if (MeetingInstance != null)
+					{
+						<InputSelect id="MeetingLeaderID" @bind-Value="@MeetingInstance.MeetingLeaderID" class="form-control">
+							@foreach (var p in participantViewModel.DBParticipantsList)
+							{
+								<option value="@p.ID">@p.FullName</option>
+							}
+						</InputSelect>
+					}
+				</div>
+			</div>
+			<!-- Protocol Writer -->
+			<div class="col-lg" style="margin-bottom:10px;">
+				<div class="form-group">
+					<label style="margin-bottom:10px;" for="ProtocolWriterID">Protocol Writer:</label>
+					@if (MeetingInstance != null)
+					{
+						<InputSelect id="ProtocolWriterID" @bind-Value="@MeetingInstance.ProtocolWriterID" class="form-control">
+							@foreach (var p in participantViewModel.DBParticipantsList)
+							{
+								<option value="@p.ID">@p.FullName</option>
+							}
+						</InputSelect>
+					}
+				</div>
+			</div>
+			<!-- Location -->
+			<div class="col-lg" style="margin-bottom:10px;">
+				<div class="form-group">
+					<label style="margin-bottom:10px;" for="LocationID">Location:</label>
+					@if (MeetingInstance != null)
+					{
+						<InputSelect id="LocationID" @bind-Value="@MeetingInstance.LocationID" class="form-control">
+							@foreach (var location in Locations)
+							{
+								<option value="@location.Id">@location.Name</option>
+							}
+						</InputSelect>
+					}
+				</div>
+			</div>
+		</div>
+		<!-- Add Mentioned Item Section -->
+		<div class="row">
+			<div style="margin-top: 20px;">
+				<!--Title-->
+				<div class="row">
+					<label style="margin-bottom:10px;font-weight:bold;" for="MentionedItemTitle">Mentioned Items :</label>
+				</div>
+				<div class="col-lg-12">
+					<div class="row">
+						<div class="col-lg-3">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="MentionedItemTitle">Title:</label>
+								<InputText id="MentionedItemTitle" @bind-Value="@mentionedItemViewModel.Title" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-7">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="MentionedItemDescription">Description:</label>
+								<InputTextArea style="height:38px;" id="MentionedItemDescription" @bind-Value="@mentionedItemViewModel.Description" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="row">
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" EndIcon="@Icons.Material.Filled.PlusOne" Color="Color.Primary" @onclick="@mentionedItemViewModel.AddMentionedItem">Add</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Edit" Color="Color.Success" OnClick="mentionedItemViewModel.EditMentionedItem">Edit</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="mentionedItemViewModel.RemoveMentionedItem">Del</MudButton>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row-cols-12">
+					<br />
+					@if (mentionedItemViewModel.MentionedItemsList.Count > 0)
+					{
+						<br />
+						<MudDataGrid T="MentionedItem" MultiSelection="false" Items="@mentionedItemViewModel.MentionedItemsList" SortMode="SortMode.Single" Filterable="false"
+									 Hideable="true" Dense="true" SelectedItemsChanged="@mentionedItemViewModel.SelectedMentionedItemsChanged">
+							<Columns>
+								<SelectColumn T="MentionedItem" />
+								<PropertyColumn Property="x => x.Title" Title="Title" Sortable="false" Filterable="false" />
+								<PropertyColumn Property="x => x.Description" Title="Description" />
+							</Columns>
+						</MudDataGrid>
+					}
+				</div>
+			</div>
+		</div>
+		<!-- Add Problem Section -->
+		<div class="row">
+			<div style="margin-top: 20px;">
+				<!--Title-->
+				<div class="row">
+					<label style="margin-bottom:10px;font-weight:bold;" for="ProblemTitle">Problems :</label>
+				</div>
+				<div class="col-lg-12">
+					<div class="row">
+						<div class="col-lg-3">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="ProblemTitle">Title:</label>
+								<InputText id="ProblemTitle" @bind-Value="@problemViewModel.Title" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-7">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="ProblemDescription">Description:</label>
+								<InputTextArea style="height:38px;" id="ProblemDescription" @bind-Value="@problemViewModel.Description" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="row">
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" EndIcon="@Icons.Material.Filled.PlusOne" Color="Color.Primary" @onclick="@problemViewModel.AddProblem">Add</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Edit" Color="Color.Success" OnClick="problemViewModel.EditProblem">Edit</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="problemViewModel.RemoveProblem">Del</MudButton>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row-cols-12">
+					<br />
+					@if (problemViewModel.ProblemsList.Count > 0)
+					{
+						<br />
+						<MudDataGrid T="Problem" MultiSelection="false" Items="@problemViewModel.ProblemsList" SortMode="SortMode.Single" Filterable="false"
+									 Hideable="true" Dense="true" SelectedItemsChanged="@problemViewModel.SelectedProblemsChanged">
+							<Columns>
+								<SelectColumn T="Problem" />
+								<PropertyColumn Property="x => x.Title" Title="Title" Sortable="false" Filterable="false" />
+								<PropertyColumn Property="x => x.Description" Title="Description" />
+							</Columns>
+						</MudDataGrid>
+					}
+				</div>
+			</div>
+		</div>
+		<!-- Add MeetingTask Section -->
+		<div class="row">
+			<div style="margin-top: 20px;">
+				<!--Header Caption-->
+				<div class="row">
+					<label style="margin-bottom:10px;font-weight:bold;" for="MeetingTaskTitle">MeetingTasks :</label>
+				</div>
+				<!-- Add,Edit,Delete Meeting Task -->
+				<div class="col-lg-12">
+					<div class="row">
+						<div class="col-lg-3">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="MeetingTaskTitle">Title:</label>
+								<InputText id="MeetingTaskTitle" @bind-Value="@meetingTaskViewModel.Title" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-5">
+							<div class="form-group" style="margin-bottom:10px;">
+								<label style="margin-bottom:10px;" for="MeetingTaskDescription">Description:</label>
+								<InputTextArea style="height:38px;" id="MeetingTaskDescription" @bind-Value="@meetingTaskViewModel.Description" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="form-group">
+								<label style="margin-bottom:10px;" for="Date">Due Date:</label>
+								<InputDate id="Date" @bind-Value="@meetingTaskViewModel.DueDate" class="form-control" />
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="row">
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" EndIcon="@Icons.Material.Filled.PlusOne" Color="Color.Primary" @onclick="@meetingTaskViewModel.AddMeetingTask">Add</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Edit" Color="Color.Success" OnClick="meetingTaskViewModel.EditMeetingTask">Edit</MudButton>
+								</div>
+								<div class="col-lg-4" style="margin-top: 30px;height: 40px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="meetingTaskViewModel.RemoveMeetingTask">Del</MudButton>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!--Assigning Participants To Task -->
+				<div class="row-cols-12">
+					<div class="form-group">
+						<label for="TaskParticipantID">Assigning Task to Participant(s):</label>
+						@if (participantViewModel.DBParticipantsList.Count > 0)
+						{
+							foreach (var participant in participantViewModel.DBParticipantsList)
+							{
+								<div class="form-check">
+									<input class="form-check-input" type="checkbox" id="@($"Participant_{participant.ID}")" value="@participant.ID" @onchange="@((args) => meetingTaskViewModel.ToggleParticipant(args, participant.ID))" />
+									<label class="form-check-label" for="@($"Participant_{participant.ID}")">@participant.FullName</label>
+								</div>
+							}
+						}
+					</div>
+				</div>
+				<div class="col-lg-12">
+					<br />
+					<div class="row">
+						@if (meetingTaskViewModel.MeetingTasksList.Count > 0)
+						{
+							<div class="col-lg-6">
+								<MudDataGrid T="MeetingTask" MultiSelection="false" Items="@meetingTaskViewModel.MeetingTasksList" SortMode="SortMode.Single" Filterable="false"
+											 Hideable="true" Class="custom-MeetingTaskDataGrid" Dense="true" SelectedItemsChanged="@meetingTaskViewModel.SelectedMeetingTasksChanged">
+									<ToolBarContent>
+										<MudText Typo="Typo.h6">Meeting Tasks</MudText>
+										<MudSpacer />
+									</ToolBarContent>
+									<Columns>
+										<SelectColumn T="MeetingTask" />
+										<PropertyColumn Property="x => x.Title" Title="Title" Sortable="false" Filterable="false" />
+										<PropertyColumn Property="x => x.Description" Title="Description" />
+										<PropertyColumn Property="x => x.DueDate" Title="DueDate" />
+									</Columns>
+								</MudDataGrid>
+							</div>
+							<div class="col-lg-6">
+							<div class="col-lg-12">
+								<MudDataGrid T="Meeting_Task_ParticipantRelation" Class="custom-MeetingTaskDataGrid" MultiSelection="false" Items="@meetingTaskViewModel.TaskParticipantRelations" SortMode="SortMode.Single" Filterable="false"
+											 SelectedItemsChanged="@meetingTaskViewModel.SelectedTaskParticipantRelationsChanged">
+									<ToolBarContent>
+										<MudText Typo="Typo.h6">Task Participants</MudText>
+										<MudSpacer />
+									</ToolBarContent>
+									<Columns>
+										<SelectColumn T="Meeting_Task_ParticipantRelation" />
+										<PropertyColumn Property="x => x.Participant.Name" Title="Title" Sortable="false" Filterable="false" />
+										<PropertyColumn Property="x => x.Participant.Family" Title="Description" />
+									</Columns>
+								</MudDataGrid>
+								</div>
+								<div class="col-lg-12" style="margin-top:5px;">
+									<div class="row">
+										<div class="col-lg-8">
+											<div class="form-group">
+												<InputSelect id="ParticipantID" @bind-Value="@meetingTaskViewModel.SelectedParticipantId" class="form-control">
+													@if (participantViewModel.DBParticipantsList.Count > 0)
+													{
+														foreach (var participant in participantViewModel.DBParticipantsList)
+														{
+															<option value="@participant.ID">@participant.FullName</option>
+														}
+													}
+												</InputSelect>
+											</div>
+										</div>
+										<div class="col-lg-4">
+											<div class="row">
+												<div class="col-lg-4" style="height: 43px;">
+													<MudButton Variant="Variant.Filled" Class="custom-mud-Button" EndIcon="@Icons.Material.Filled.PlusOne" Color="Color.Primary" @onclick="@meetingTaskViewModel.AddParticipantToSelectedTask">Add</MudButton>
+												</div>
+												<div class="col-lg-4" style="height: 43px;">
+													<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="meetingTaskViewModel.DeleteParticipantFromSelectedTask">Del</MudButton>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Add Participant Section -->
+		<div class="row">
+			<div style="margin-top: 20px;">
+				<!--Title-->
+				<div class="row">
+					<label style="margin-bottom:10px;font-weight:bold;" for="ParticipantTitle">Participants :</label>
+				</div>
+				<div class="col-lg-12">
+					<div class="row">
+						<div class="col-lg-10">
+							<div class="form-group">
+								<InputSelect id="ParticipantID" @bind-Value="@participantViewModel.SelectedParticipantID" class="form-control">
+									@if (participantViewModel.DBParticipantsList.Count > 0)
+									{
+										foreach (var participant in participantViewModel.DBParticipantsList)
+										{
+											<option value="@participant.ID">@participant.FullName</option>
+										}
+									}
+								</InputSelect>
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="row">
+								<div class="col-lg-4" style="height: 43px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" EndIcon="@Icons.Material.Filled.PlusOne" Color="Color.Primary" @onclick="@participantViewModel.AddMeetingParticipantRelation">Add</MudButton>
+								</div>
+								<div class="col-lg-4" style="height: 43px;">
+									<MudButton Variant="Variant.Filled" Class="custom-mud-Button" IconSize="@Size.Small" EndIcon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="participantViewModel.RemoveMeetingParticipantRelation">Del</MudButton>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row-cols-12">
+					<br />
+					@if (participantViewModel.MeetingParticipantsList.Count > 0)
+					{
+						<br />
+						<MudDataGrid T="MeetingParticipantRelation" MultiSelection="false" Items="@participantViewModel.MeetingParticipantsList" SortMode="SortMode.Single" Filterable="false"
+									 Hideable="true" Dense="true" SelectedItemsChanged="@participantViewModel.SelectedMeetingParticipantRelationsChanged">
+							<Columns>
+								<SelectColumn T="MeetingParticipantRelation" />
+								<PropertyColumn Property="x => x.Participant.FullName" Title="Name" Sortable="false" Filterable="false" />
+								<PropertyColumn Property="x => x.Participant.JobTitle" Title="Job Title" />
+							</Columns>
+						</MudDataGrid>
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Create or Edit Meeting Button -->
+	<div style="margin-top: 20px;">
+		<button type="submit" class="btn btn-primary">
+			@((IsEditing==true) ? "Edit Meeting" : "Create Meeting")
+		</button>
+	</div>
+
+</EditForm>

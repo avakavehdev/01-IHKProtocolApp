@@ -1,0 +1,25 @@
+trigger:
+- none
+
+stages: 
+  - stage: PreDeploy
+    jobs:
+    - job: CreateVarGroupsAndEnv
+      displayName: Create variable groups and env
+      timeoutInMinutes: 2
+      steps:
+        - powershell: ./Kvno.ProtokollApp.Pipeline/scripts/createVarGroups.ps1
+          env:
+            SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+            SOURCE_BRANCH: $(System.PullRequest.SourceBranch)
+            PROJECT_ID: $(System.TeamProjectId)
+            PROJECT_NAME: $(System.TeamProject)
+            REPOSITORY: $(Build.Repository.Name)
+
+        - powershell: ./Kvno.ProtokollApp.Pipeline/scripts/createEnv.ps1
+          env:
+            SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+            SOURCE_BRANCH: $(System.PullRequest.SourceBranch)
+            PROJECT_ID: $(System.TeamProjectId)
+            PROJECT_NAME: $(System.TeamProject)
+            REPOSITORY: $(Build.Repository.Name)

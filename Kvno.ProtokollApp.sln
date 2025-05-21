@@ -1,0 +1,130 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Adfs", "Adfs", "{5BC16F5A-7010-4AED-9564-444CD7B8CBDC}"
+	ProjectSection(SolutionItems) = preProject
+		Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-LIVE.ps1 = Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-LIVE.ps1
+		Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-PRELIVE.ps1 = Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-PRELIVE.ps1
+		Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-TEST.ps1 = Kvno.ProtokollApp.Adfs\New-AdfsOIDCApplicationGroup-TEST.ps1
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client", "Client", "{3BE16530-292F-4B0A-8486-A57FB0919D21}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Server", "Server", "{25857DBF-AC2F-487A-B5D0-9C902E71572C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{E5D27365-018A-4A34-917C-95F1D8A2BD65}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{B9CCDB08-B04F-4A1F-BB31-98EC9891E6AF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{7FC3937C-699E-40E5-8F76-89D7D920049D}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		..\..\..\Kappa\cleanup.ps1 = ..\..\..\Kappa\cleanup.ps1
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Logic", "Logic", "{7A69C24B-F925-473F-B44A-02A96D380FFC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Client", "Kvno.ProtokollApp.Client\Kvno.ProtokollApp.Client.csproj", "{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.DL.Database", "Kvno.ProtokollApp.DL.Database\Kvno.ProtokollApp.DL.Database.csproj", "{C11F580A-5234-4CA5-9B9D-F12D47CB822C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Server", "Kvno.ProtokollApp.Server\Kvno.ProtokollApp.Server.csproj", "{33D436D0-1DEE-458F-9113-4EB566F0DE29}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Server.Test", "Kvno.ProtokollApp.Server.Test\Kvno.ProtokollApp.Server.Test.csproj", "{2A6485C9-368A-4219-8831-AA6E534597BB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Shared", "Kvno.ProtokollApp.Shared\Kvno.ProtokollApp.Shared.csproj", "{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Client.Test", "Kvno.ProtokollApp.Client.Test\Kvno.ProtokollApp.Client.Test.csproj", "{4EA87A00-556F-4530-A6A2-CEAB09D676DA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Security", "Kvno.ProtokollApp.Security\Kvno.ProtokollApp.Security.csproj", "{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.Security.Contracts", "Kvno.ProtokollApp.Security.Contracts\Kvno.ProtokollApp.Security.Contracts.csproj", "{6EE66736-4EE2-4F79-BE99-BBC9368558FD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.BL", "Kvno.ProtokollApp.BL\Kvno.ProtokollApp.BL.csproj", "{4B5223DE-B30D-4548-872C-BFDB0CC5D678}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kvno.ProtokollApp.BL.Contracts", "Kvno.ProtokollApp.BL.Contracts\Kvno.ProtokollApp.BL.Contracts.csproj", "{AB8E1CF6-B7D8-4001-93C3-1E001325E002}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Pipeline", "Pipeline", "{BEDA2F63-4421-40CA-A38E-C85B607DABAB}"
+	ProjectSection(SolutionItems) = preProject
+		Kvno.ProtokollApp.Pipeline\azure-pipelines.yml = Kvno.ProtokollApp.Pipeline\azure-pipelines.yml
+		Kvno.ProtokollApp.Pipeline\azure-releases.yml = Kvno.ProtokollApp.Pipeline\azure-releases.yml
+		Kvno.ProtokollApp.Pipeline\azure-vargroups.yml = Kvno.ProtokollApp.Pipeline\azure-vargroups.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{CFBF9986-DF53-4365-9B85-717712AD0D4E}"
+	ProjectSection(SolutionItems) = preProject
+		Kvno.ProtokollApp.Pipeline\scripts\createEnv.ps1 = Kvno.ProtokollApp.Pipeline\scripts\createEnv.ps1
+		Kvno.ProtokollApp.Pipeline\scripts\createVarGroups.ps1 = Kvno.ProtokollApp.Pipeline\scripts\createVarGroups.ps1
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C11F580A-5234-4CA5-9B9D-F12D47CB822C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C11F580A-5234-4CA5-9B9D-F12D47CB822C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C11F580A-5234-4CA5-9B9D-F12D47CB822C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C11F580A-5234-4CA5-9B9D-F12D47CB822C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33D436D0-1DEE-458F-9113-4EB566F0DE29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33D436D0-1DEE-458F-9113-4EB566F0DE29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33D436D0-1DEE-458F-9113-4EB566F0DE29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33D436D0-1DEE-458F-9113-4EB566F0DE29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A6485C9-368A-4219-8831-AA6E534597BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A6485C9-368A-4219-8831-AA6E534597BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A6485C9-368A-4219-8831-AA6E534597BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A6485C9-368A-4219-8831-AA6E534597BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4EA87A00-556F-4530-A6A2-CEAB09D676DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EA87A00-556F-4530-A6A2-CEAB09D676DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EA87A00-556F-4530-A6A2-CEAB09D676DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EA87A00-556F-4530-A6A2-CEAB09D676DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EE66736-4EE2-4F79-BE99-BBC9368558FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EE66736-4EE2-4F79-BE99-BBC9368558FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EE66736-4EE2-4F79-BE99-BBC9368558FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EE66736-4EE2-4F79-BE99-BBC9368558FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B5223DE-B30D-4548-872C-BFDB0CC5D678}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B5223DE-B30D-4548-872C-BFDB0CC5D678}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B5223DE-B30D-4548-872C-BFDB0CC5D678}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B5223DE-B30D-4548-872C-BFDB0CC5D678}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB8E1CF6-B7D8-4001-93C3-1E001325E002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB8E1CF6-B7D8-4001-93C3-1E001325E002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB8E1CF6-B7D8-4001-93C3-1E001325E002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB8E1CF6-B7D8-4001-93C3-1E001325E002}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3A7A7A57-FEC3-4A54-BF96-5A89F0023AB5} = {3BE16530-292F-4B0A-8486-A57FB0919D21}
+		{C11F580A-5234-4CA5-9B9D-F12D47CB822C} = {B9CCDB08-B04F-4A1F-BB31-98EC9891E6AF}
+		{33D436D0-1DEE-458F-9113-4EB566F0DE29} = {25857DBF-AC2F-487A-B5D0-9C902E71572C}
+		{2A6485C9-368A-4219-8831-AA6E534597BB} = {25857DBF-AC2F-487A-B5D0-9C902E71572C}
+		{D2D42702-0AB4-4EF6-A354-2BD95A3AD4C1} = {E5D27365-018A-4A34-917C-95F1D8A2BD65}
+		{4EA87A00-556F-4530-A6A2-CEAB09D676DA} = {3BE16530-292F-4B0A-8486-A57FB0919D21}
+		{3F50FCF5-47E6-4E2A-93CF-EFF68C3EEC88} = {E5D27365-018A-4A34-917C-95F1D8A2BD65}
+		{6EE66736-4EE2-4F79-BE99-BBC9368558FD} = {E5D27365-018A-4A34-917C-95F1D8A2BD65}
+		{4B5223DE-B30D-4548-872C-BFDB0CC5D678} = {7A69C24B-F925-473F-B44A-02A96D380FFC}
+		{AB8E1CF6-B7D8-4001-93C3-1E001325E002} = {7A69C24B-F925-473F-B44A-02A96D380FFC}
+		{CFBF9986-DF53-4365-9B85-717712AD0D4E} = {BEDA2F63-4421-40CA-A38E-C85B607DABAB}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6DBF8473-06FC-43AF-A14F-41F17AB93C7E}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,124 @@
+trigger:
+- master
+- develop
+- main
+
+name: $(TeamProject)_$(Build.DefinitionName)_$(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+
+parameters:
+- name: deployTest
+  displayName: Deploy to Test
+  type: boolean
+  default: true
+
+- name: deployPreLive
+  displayName: Deploy to PreLive
+  type: boolean
+  default: false
+
+- name: deployLive
+  displayName: Deploy to Live
+  type: boolean
+  default: false
+
+variables:
+  ProductVersion: 0.0.1
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+  ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/master'), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+    deploy: True
+  ${{ else }}:
+    deploy: False
+
+
+stages:
+- stage: build
+
+  jobs:
+  - job: build
+    pool:
+      name: 'Build-dotnet'
+  
+    workspace:
+      clean: all
+  
+    steps:
+    - task: DotNetCoreCLI@2
+      displayName: 'dotnet build'
+      inputs:
+        command: build
+        projects: '$(solution)'
+        arguments: '--configuration $(buildConfiguration)'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'dotnet test'
+      inputs:
+        command: 'test'
+        projects: '$(solution)'
+        arguments: '--no-build --configuration $(buildConfiguration) --collect "Code coverage"'
+  
+  - job: publish
+    condition: and(succeeded(), ${{ variables.deploy }})
+    dependsOn: build
+  
+    pool:
+      name: 'Build-dotnet'
+  
+    steps:
+    - task: DotNetCoreCLI@2
+      displayName: 'dotnet publish'
+      inputs:
+        command: 'publish'
+        publishWebProjects: false
+        projects: '**/Kvno.ProtokollApp.Server.csproj'
+        arguments: '--configuration $(BuildConfiguration) --output $(build.StagingDirectory)/webapp /p:EnvironmentName=Production /p:DebugType=None /p:DebugSymbols=false'
+        zipAfterPublish: false
+
+    - powershell: |
+          cd $(Build.SourcesDirectory)/Kvno.ProtokollApp.DL.Database;
+          dotnet tool restore;
+          dotnet ef migrations script --idempotent --output $(build.StagingDirectory)/migration/migration.sql;
+      displayName: 'create migration sql script'
+  
+    - task: PublishBuildArtifacts@1
+      displayName: 'publish ef core migration sql script artifact'
+      inputs:
+        targetPath: '$(build.StagingDirectory)'
+        artifactName: '$(Build.Repository.Name)'
+
+- template: azure-releases.yml
+  parameters:
+    Stage: Test
+    Condition: |
+      and(
+        succeeded('build'),
+        ${{ parameters.deployTest }},
+        ${{ variables.deploy }}
+      )
+    DependsOn: build
+    ArtifactName: '$(Build.Repository.Name)'
+
+- template: azure-releases.yml
+  parameters:
+    Stage: PreLive
+    Condition: |
+      and(
+        succeeded('build'),
+        ${{ parameters.deployPreLive }},
+        ${{ variables.deploy }}
+      )
+    DependsOn: build
+    ArtifactName: '$(Build.Repository.Name)'
+
+- template: azure-releases.yml
+  parameters:
+    Stage: Live
+    Condition: |
+      and(
+        succeeded('build'),
+        ${{ parameters.deployLive }},
+        ${{ variables.deploy }}
+      )
+    DependsOn: build
+    ArtifactName: '$(Build.Repository.Name)'

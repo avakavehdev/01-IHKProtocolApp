@@ -1,0 +1,155 @@
+parameters:
+- name: Stage
+  type: string
+
+- name: ArtifactName
+  type: string
+
+- name: Condition
+  type: string
+
+- name: DependsOn
+  type: string
+
+stages:
+- stage: ${{ parameters.Stage }}  
+  displayName: '${{ parameters.Stage }} Stage'
+  condition: '${{ parameters.Condition }}'
+  dependsOn: '${{ parameters.DependsOn }}'
+
+  jobs:
+  - deployment: ${{ parameters.Stage }} 
+    timeoutInMinutes: 70
+    environment: '${{ parameters.Stage }} Environment'
+    pool: 'Deployment-${{ parameters.Stage }}-Stage'
+
+    workspace:
+      clean: all
+  
+    variables:
+    - group: 'ProtokollApp-${{ parameters.Stage }}-Group'
+    - name: WebSiteAppPoolName
+      value: '$(WebSiteName)-AppPool'
+    - name: ConnectionStrings.ProtokollApp
+      value: 'Server=$(SqlServer);Database=$(DatabaseName);Trusted_Connection=True;MultipleActiveResultSets=True;Trust Server Certificate=true;'
+    - name: 'Oidc.MetadataAddress'
+      value: '$(Oidc.Authority)/adfs/.well-known/openid-configuration'
+  
+    strategy:
+      runOnce:
+        preDeploy:
+          steps:
+          - task: ms-vscs-rm.iiswebapp.iiswebappmgmt-task.IISWebAppMgmt@3
+            displayName: 'Manage IISWebsite'
+            inputs:
+              machinesList: '$(WebSiteServerList)'
+              AdminUserName: '$(AdminUser)'
+              AdminPassword: '$(AdminPassword)'
+              WinRMProtocol: Http
+              WebsiteName: '$(WebSiteName)'
+              WebsitePhysicalPath: '$(WebSitePhysicalPath)'
+              CreateOrUpdateAppPoolForWebsite: true
+              ConfigureAuthenticationForWebsite: true
+              AppPoolNameForWebsite: '$(WebSiteAppPoolName)'
+              DotNetVersionForWebsite: 'No Managed Code'
+              AppPoolIdentityForWebsite: SpecificUser
+              AppPoolUsernameForWebsite: '$(WebSiteAppPoolUser)'
+              AppPoolPasswordForWebsite: '$(WebSiteAppPoolPassword)'
+              AnonymousAuthenticationForWebsite: true
+              WindowsAuthenticationForWebsite: false
+              AppCmdCommands: |
+                set apppool "$(WebSiteAppPoolName)" -processmodel.loaduserprofile:"true"
+                set site "$(WebSiteName)" -serverAutoStart:true
+                set apppool "$(WebSiteAppPoolName)" -startMode:AlwaysRunning
+    
+          - task: PowerShellOnTargetMachines@3
+            displayName: 'Reset IISWebsite Binding'
+            inputs:
+              Machines: '$(WebSiteServerList)'
+              UserName: '$(AdminUser)'
+              UserPassword: '$(AdminPassword)'
+              InlineScript: |
+                  try {
+                      Reset-IISServerManager -confirm:$false;
+                      Remove-IISSiteBinding -Name '$(WebSiteName)' -BindingInformation "*:443:$(WebSiteUrlFqdn)" -Protocol https -Confirm:$false
+                      Reset-IISServerManager -confirm:$false;
+                  } 
+                  catch {
+          
+                  }
+                  New-IISSiteBinding -Name '$(WebSiteName)' "*:443:$(WebSiteUrlFqdn)" -Protocol https -SslFlag Sni  -CertStoreLocation My -CertificateThumbPrint '$(WebSiteHttpsCertificateThumbprint)' -Force
+                  [Environment]::Exit(0)
+              CommunicationProtocol: Http
+
+          - task: KVNO-IT-Entwicklung.Kvno-Devops-Db-Tasks-Core.Kvno-Create-Database-On-Cluster-Core.Kvno-Create-Database-On-Cluster-Core@1
+            displayName: 'Kvno Create Database on Cluster Core'
+            inputs:
+              dbName: '$(DatabaseName)'
+              sqlClusterServer: '$(SqlServer)'
+              availabilityGroupName: '$(SqlHighAvailabilityGroupname)'
+              backUpPath: '\\$(SqlServer1)\AO-Backup'
+              adminLogin: '$(AdminUser)'
+              AdminPassword: '$(AdminPassword)'
+
+          - task: ms-vscs-rm.iiswebapp.iiswebappmgmt-task.IISWebAppMgmt@3
+            displayName: 'App Pool stoppen'
+            inputs:
+              machinesList: '$(WebSiteServerList)'
+              AdminUserName: '$(AdminUser)'
+              AdminPassword: '$(AdminPassword)'
+              WinRMProtocol: Http
+              IISDeploymentType: IISApplicationPool
+              ActionIISApplicationPool: StopAppPool
+              StartStopRecycleAppPoolName: '$(WebSiteAppPoolName)'
+
+        deploy:
+          steps:
+          - task: DownloadBuildArtifacts@0
+            inputs:
+              buildType: 'current'
+              downloadType: 'single'
+              artifactName: '${{ parameters.ArtifactName }}'
+              downloadPath: '$(System.ArtifactsDirectory)'
+              checkDownloadedFiles: true
+
+          - task: ggarbuglia.runsqlserverscripts-task.runsqlserverscripts-task.RunSqlServerScripts@0
+            displayName: 'Run SQL Server Scripts'
+            inputs:
+              sourcepath: '$(System.ArtifactsDirectory)/${{ parameters.ArtifactName }}/migration'
+              server: '$(SqlServer)'
+              adminusr: '$(AdminUser)'
+              adminpwd: '$(AdminPassword)'
+              dbname: '$(DatabaseName)'
+              dbusr: '$(AdminUser)'
+              dbpwd: '$(AdminPassword)'
+              waitseconds: 5
+          
+          - task: FileTransform@1
+            displayName: 'appsettings.json File Transform: '
+            inputs:
+              folderPath: '$(System.ArtifactsDirectory)/${{ parameters.ArtifactName }}/webapp'
+              fileType: json
+              targetFiles: '**/appsettings.json'
+          
+          - task: WindowsMachineFileCopy@2
+            displayName: 'Copy Web API'
+            inputs:
+              SourcePath: '$(System.ArtifactsDirectory)/${{ parameters.ArtifactName }}/webapp'
+              MachineNames: '$(WebSiteServerList)'
+              AdminUserName: '$(AdminUser)'
+              AdminPassword: '$(AdminPassword)'
+              TargetPath: '$(WebSitePhysicalPath)'
+              CleanTargetBeforeCopy: true
+            
+        routeTraffic:
+          steps:
+          - task: ms-vscs-rm.iiswebapp.iiswebappmgmt-task.IISWebAppMgmt@3
+            displayName: 'App Pool starten'
+            inputs:
+              machinesList: '$(WebSiteServerList)'
+              AdminUserName: '$(AdminUser)'
+              AdminPassword: '$(AdminPassword)'
+              WinRMProtocol: Http
+              IISDeploymentType: IISApplicationPool
+              ActionIISApplicationPool: StartAppPool
+              StartStopRecycleAppPoolName: '$(WebSiteAppPoolName)'

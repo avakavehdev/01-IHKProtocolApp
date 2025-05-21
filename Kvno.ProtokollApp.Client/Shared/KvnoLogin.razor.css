@@ -1,0 +1,40 @@
+﻿.timer,
+.userLabel {
+    background: linear-gradient(to bottom, white, #e5e5e5, white);
+    border: 1px solid #e5e5e5;
+    padding: 2px;
+    text-align: center;
+    font-size: 13px;
+    float: right !important;
+}
+
+.timeString {
+    font-size: 13px;
+}
+
+.timeImage {
+    width: 15px;
+    height: 15px;
+}
+
+.twinLink {
+    color: #990000;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.userName {
+    float: right !important;
+    margin-right: 1%;
+}
+
+.Right {
+    float: inline-end !important;
+    align-content: end;
+}
+
+.intranet-favicon {
+    width: 16px;
+    height: 16px;
+}
+

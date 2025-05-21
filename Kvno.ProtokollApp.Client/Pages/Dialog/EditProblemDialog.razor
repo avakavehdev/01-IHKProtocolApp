@@ -1,0 +1,26 @@
+﻿<MudDialog>
+	<DialogContent>
+		<MudTextField @bind-Value="@Title" Label="Title" Required="true" />
+		<MudTextField @bind-Value="@Description" Label="Description" Multiline="true" />
+	</DialogContent>
+	<DialogActions>
+		<MudButton OnClick="Cancel">Cancel</MudButton>
+		<MudButton Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+	</DialogActions>
+</MudDialog>
+
+@code {
+
+	[CascadingParameter] MudDialogInstance MudDialog { get; set; }
+	public static Guid ID;
+	public static string Title;
+	public static string Description;
+	public void Submit()
+	{
+		MudDialog.Close(DialogResult.Ok(""));
+	}
+	public void Cancel()
+	{
+		MudDialog.Cancel();
+	}
+}

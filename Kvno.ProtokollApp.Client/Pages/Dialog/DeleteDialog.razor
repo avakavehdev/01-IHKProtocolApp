@@ -1,0 +1,21 @@
+﻿<MudDialog>
+	<DialogContent>
+		@Message
+	</DialogContent>
+	<DialogActions>
+		<MudButton OnClick="Cancel">Cancel</MudButton>
+		<MudButton OnClick="OkButtonMethod">Ok</MudButton>
+	</DialogActions>
+</MudDialog>
+
+@code{
+	[CascadingParameter] MudDialogInstance MudDialog { get; set; }
+	public static string Message;
+	public void OkButtonMethod()
+	{
+		MudDialog.Close(DialogResult.Ok(""));
+	}
+	public void Cancel(){
+		MudDialog.Cancel();
+	}
+}

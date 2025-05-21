@@ -1,0 +1,40 @@
+﻿@inherits LayoutComponentBase
+
+<div class="wrapper">
+    <div class="header">
+        <div>
+            <img class="kvnoImage" src="img/KVNO_Logo_FIN_RGB.png" alt="Kvno Logo" />
+            @* <KvnoLogin /> *@
+           @*  <div class="version">
+                @($"Version: {Version}")
+            </div> *@
+        </div>
+    </div>
+
+    <div class="squareSmall" />
+    <div class="squareLarge">
+        <div class="appicon"><label class="programTitle appicon">ProtokollApp</label></div>
+        <div><img class="appicon" src="img/KVNO_Icon_ICON.svg" alt="appIcon" /></div>
+    </div>
+
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <div class="body">
+
+        @Body
+
+  @*       <AuthorizeView>
+            <Authorized>
+                @Body
+            </Authorized>
+
+            <NotAuthorized>
+                <p>Please login....</p>
+           </NotAuthorized>
+        </AuthorizeView> *@
+    </div>
+
+    <div class="footer" />
+</div>

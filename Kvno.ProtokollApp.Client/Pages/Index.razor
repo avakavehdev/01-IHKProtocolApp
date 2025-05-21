@@ -1,0 +1,44 @@
+﻿@page "/"
+@using Kvno.ProtokollApp.Shared.Models
+@inject HttpClient _httpClient;
+@inject NavigationManager Navigation
+<div class="card">
+
+    <div class="col-lg-12">
+        <MudDataGrid T="Meeting"
+                     MultiSelection="true"
+                     Items="@Meetings"
+                     SortMode="SortMode.Multiple"
+                     Bordered="true"
+                     Dense="true"
+                      Filterable="true" 
+                      QuickFilter="@_quickFilter"
+                     style="border"
+                     SelectedItemsChanged="@SelectedItemsChanged">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6"> Meetings List</MudText>
+                <MudSpacer />
+                <MudTextField @bind-Value="SearchString" Placeholder="Search" Adornment="Adornment.Start" Immediate="true"
+                              AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn T="Meeting" />
+                <PropertyColumn Property="x => x.Topic" Title="Topic" />
+                <PropertyColumn Property="x => x.Date" Title="Date" Format="dd/MM/yyyy" />
+                <PropertyColumn Property="x => x.Location.Name" Title="Location" />
+                <PropertyColumn Property="x => x.ProtocolWriter.FullName" Title="Protocol Writer" />
+                <PropertyColumn Property="x => x.MeetingLeader.FullName" Title="Meeting Leader" />
+            </Columns>
+            <PagerContent>
+                <MudDataGridPager T="Meeting" />
+            </PagerContent>
+        </MudDataGrid>
+
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <MudIconButton Icon="@Icons.Material.Filled.Edit" OnClick="@EditSelectedItem" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" />
+            <MudIconButton Icon="@Icons.Material.Filled.Delete" OnClick="@DeleteSelectedItem" Variant="Variant.Filled" Color="Color.Error" Size="Size.Medium" />
+        </div>
+    </div>
+</div>
